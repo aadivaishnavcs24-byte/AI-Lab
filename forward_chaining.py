@@ -1,0 +1,26 @@
+facts = [
+    ("Parent", "John", "Mary"),
+    ("Parent", "Mary", "Sam")
+]
+print("Knowledge Base:")
+for f in facts:
+    print(f)
+
+new_facts = []
+for f1 in facts:
+    for f2 in facts:
+        if f1[2] == f2[1]:
+            fact = ("Grandparent", f1[1], f2[2])
+            if fact not in facts and fact not in new_facts:
+                new_facts.append(fact)
+
+print("\nNew Facts:")
+for f in new_facts:
+    print(f)
+
+goal = ("Grandparent", "John", "Sam")
+print("\nGoal:", goal)
+if goal in new_facts:
+    print("Goal Proved!")
+else:
+    print("Goal Not Proved!")
